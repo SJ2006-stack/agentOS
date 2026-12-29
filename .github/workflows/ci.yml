@@ -30,3 +30,11 @@ jobs:
 
       - name: Build
         run: npm run build
+
+      - name: Smoke test production server
+        run: |
+          set -euo pipefail
+          npm run start -- --hostname 127.0.0.1 --port 3000 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          node scripts/smoke-local.mjs
