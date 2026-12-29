@@ -42,7 +42,18 @@ npx playwright show-report
 - Tests use `prefers-reduced-motion: reduce` to avoid animation flakes.
 - `/os` tests seed localStorage to skip the hero boot sequence.
 - The DOOM modal test uses `/e2e-fixtures/doom-demo` until the demo is linked from the main OS UI.
-- Shell `status` is used for command smoke tests — it streams a response even when API keys are unset.
+- Shell `status` is used for command smoke tests. It streams a response even when API keys are unset.
+
+## HTTP smoke (`scripts/smoke-local.mjs`)
+
+After a server is listening, this script checks `/`, `/os`, `/demo`, `/api/os/verify`, `/api/os/heartbeat`, `/api/hydradb/verify`, and the shell `status` command. It works with API keys unset.
+
+```bash
+npm run build
+npm run start
+# in another terminal
+npm run test:smoke
+```
 
 ### CI
 
@@ -51,5 +62,6 @@ GitHub Actions workflow `.github/workflows/ci.yml` runs on push/PR to `main`:
 1. `npm ci`
 2. `npm run lint`
 3. `npm run build`
+4. Start `next start` and run `scripts/smoke-local.mjs`
 
 E2E tests are local-only for now; run them before opening a PR.
