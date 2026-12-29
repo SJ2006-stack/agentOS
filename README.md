@@ -8,7 +8,7 @@ Live demo: [https://agent-os-beta-eight.vercel.app](https://agent-os-beta-eight.
 
 Stack: Next.js 15, React 19, xterm.js, Google Gemini, HydraDB, Supabase Realtime Broadcast.
 
-This repository is an orchestration monitor and demo runtime. It records pipeline steps, memory writes, and UI state. It does not ship a separate evaluation harness for agent quality. Checks that do exist are listed under [Testing](#testing).
+This repository is an orchestration monitor and demo runtime. It records pipeline steps, memory writes, and UI state. Runtime checks that exist today are listed under [Testing](#testing).
 
 ## What it does
 
@@ -52,7 +52,7 @@ Pipeline state lives in process memory (`lib/os/pipeline.ts`). It is per server 
 
 ### VERIFY in this codebase
 
-`cpu.verify` is a pipeline stage on the agent graph. When Gemini is configured, that stage can call the model with tools. When the stage runs tool-only, it emits an I/O event with `ok: true`. The build demo VERIFY stage updates the UI (`running` then `pass`) after files are assembled. `/api/os/verify` reports whether Gemini, HydraDB, and Supabase environment variables are set. `/api/hydradb/verify` checks HydraDB connectivity. These paths are runtime and connectivity checks, not a scored evaluation of agent behavior.
+`cpu.verify` is a pipeline stage on the agent graph. When Gemini is configured, that stage can call the model with tools. When the stage runs tool-only, it emits an I/O event with `ok: true`. The build demo VERIFY stage updates the UI (`running` then `pass`) after files are assembled. `/api/os/verify` reports whether Gemini, HydraDB, and Supabase environment variables are set. `/api/hydradb/verify` checks HydraDB connectivity. These paths check runtime configuration, pipeline progress, and service connectivity.
 
 ## Quick start
 
@@ -220,7 +220,7 @@ Install Playwright Chromium once before e2e: `npx playwright install chromium`.
 
 CI (`.github/workflows/ci.yml`) runs `npm ci`, lint, build, then starts the production server and runs the HTTP smoke script. Playwright e2e stays local; see `docs/testing.md`.
 
-`/api/os/verify` is the env probe used by the shell banner. It is not an agent-behavior score.
+`/api/os/verify` is the env probe used by the shell banner.
 
 ## Deploy (Vercel)
 
